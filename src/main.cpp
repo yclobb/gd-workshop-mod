@@ -1,4 +1,4 @@
-// Image Icon v3 (local use only): an image is your icon COLOUR. Every colour layer = its grey texture x the image,
+// Image Icon v3: an image is your icon COLOUR. Every colour layer = its grey texture x the image,
 // outline (dark parts) recoloured with a chosen colour/opacity. Pick image -> crop square -> page 2 outline -> Use.
 #include <Geode/Geode.hpp>
 #include <Geode/modify/GJGarageLayer.hpp>
