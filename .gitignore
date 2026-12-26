@@ -1,0 +1,5 @@
+build*/
+*.geode
+*.pdb
+*.log
+__pycache__/

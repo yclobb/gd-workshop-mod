@@ -1,0 +1,428 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091"
+	},
+	"id": "yclobb.workshop",
+	"name": "Workshop",
+	"version": "v1.0.0",
+	"developer": "yclobb",
+	"description": "A Workshop tab on the main menu: image icons, graphics post-effects (Light/Ultra/Cinematic and more), FPS optimizer, smoother trigger fades, gradients, button editor, texture packs and more.",
+	"settings": {
+		"t-main": {
+			"type": "title",
+			"name": "Main"
+		},
+		"safe-mode": {
+			"type": "bool",
+			"name": "Safe Mode (list-legal)",
+			"description": "One switch that pauses everything a list/record could object to: White Cap, Spotlight, colour spoof, chance events and keep-running-when-minimised. Turn on before recording records.",
+			"default": false
+		},
+		"join-fix": {
+			"type": "bool",
+			"name": "Smooth level start (bugfix)",
+			"description": "Fixes the icon flashing its normal colours, freezing or spawning off when you join a level: the image icon and gamemode colours are applied while the level loads, and any icon bake's stall is kept out of the physics step.",
+			"default": true
+		},
+		"enabled": {
+			"type": "bool",
+			"name": "Use Image Icon",
+			"description": "Fill your selected icons with the cropped image.",
+			"default": true
+		},
+		"keep-running": {
+			"type": "bool",
+			"name": "Keep Running When Minimised",
+			"description": "Skip the game's minimise pause.",
+			"default": true
+		},
+		"mute-when-minimised": {
+			"type": "bool",
+			"name": "Mute When Minimised",
+			"description": "Mute all game audio while the window is minimised or hidden. Unmutes when restored.",
+			"default": true
+		},
+		"white-cap": {
+			"type": "bool",
+			"name": "Light Sensitivity: White Cap",
+			"description": "Caps the brightest colours (white flashes, pulses) at a comfortable level without darkening the rest of the level.",
+			"default": false
+		},
+		"white-cap-level": {
+			"type": "int",
+			"name": "White Cap brightness %",
+			"default": 80,
+			"min": 40,
+			"max": 100,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"slider-step": 5
+			},
+			"enable-if": "white-cap"
+		},
+		"t-custom": {
+			"type": "title",
+			"name": "Custom settings",
+			"description": "Extras: per-gamemode colours, level colour spoof, spotlight, songs, random pages, overlay."
+		},
+		"spotlight": {
+			"type": "bool",
+			"name": "Focused Brightness (spotlight)",
+			"description": "Dims the screen edges around your icon to cut distracting deco.",
+			"default": false
+		},
+		"spot-radius": {
+			"type": "int",
+			"name": "Spotlight radius %",
+			"default": 35,
+			"min": 10,
+			"max": 90,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"slider-step": 5
+			},
+			"enable-if": "spotlight"
+		},
+		"spot-dark": {
+			"type": "int",
+			"name": "Spotlight edge darkness %",
+			"default": 60,
+			"min": 10,
+			"max": 100,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"slider-step": 5
+			},
+			"enable-if": "spotlight"
+		},
+		"spot-ahead": {
+			"type": "int",
+			"name": "Spotlight look-ahead %",
+			"description": "Moves the spotlight ahead of your icon (in the direction you travel).",
+			"default": 15,
+			"min": 0,
+			"max": 50,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"slider-step": 5
+			},
+			"enable-if": "spotlight"
+		},
+		"pm-colors": {
+			"type": "bool",
+			"name": "Per-gamemode colours",
+			"description": "Separate primary/secondary/glow colours for each gamemode while playing.",
+			"default": false
+		},
+		"pm-cube-1": {
+			"type": "rgb",
+			"name": "Cube: primary",
+			"default": {
+				"r": 0,
+				"g": 255,
+				"b": 0
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-cube-2": {
+			"type": "rgb",
+			"name": "Cube: secondary",
+			"default": {
+				"r": 0,
+				"g": 255,
+				"b": 255
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-cube-g": {
+			"type": "rgb",
+			"name": "Cube: glow",
+			"default": {
+				"r": 0,
+				"g": 255,
+				"b": 255
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-ship-1": {
+			"type": "rgb",
+			"name": "Ship: primary",
+			"default": {
+				"r": 255,
+				"g": 125,
+				"b": 0
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-ship-2": {
+			"type": "rgb",
+			"name": "Ship: secondary",
+			"default": {
+				"r": 255,
+				"g": 255,
+				"b": 0
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-ship-g": {
+			"type": "rgb",
+			"name": "Ship: glow",
+			"default": {
+				"r": 255,
+				"g": 255,
+				"b": 0
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-ball-1": {
+			"type": "rgb",
+			"name": "Ball: primary",
+			"default": {
+				"r": 255,
+				"g": 0,
+				"b": 125
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-ball-2": {
+			"type": "rgb",
+			"name": "Ball: secondary",
+			"default": {
+				"r": 255,
+				"g": 255,
+				"b": 255
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-ball-g": {
+			"type": "rgb",
+			"name": "Ball: glow",
+			"default": {
+				"r": 255,
+				"g": 255,
+				"b": 255
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-ufo-1": {
+			"type": "rgb",
+			"name": "UFO: primary",
+			"default": {
+				"r": 125,
+				"g": 0,
+				"b": 255
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-ufo-2": {
+			"type": "rgb",
+			"name": "UFO: secondary",
+			"default": {
+				"r": 0,
+				"g": 255,
+				"b": 255
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-ufo-g": {
+			"type": "rgb",
+			"name": "UFO: glow",
+			"default": {
+				"r": 0,
+				"g": 255,
+				"b": 255
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-wave-1": {
+			"type": "rgb",
+			"name": "Wave: primary",
+			"default": {
+				"r": 0,
+				"g": 200,
+				"b": 255
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-wave-2": {
+			"type": "rgb",
+			"name": "Wave: secondary",
+			"default": {
+				"r": 255,
+				"g": 255,
+				"b": 255
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-wave-g": {
+			"type": "rgb",
+			"name": "Wave: glow",
+			"default": {
+				"r": 255,
+				"g": 255,
+				"b": 255
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-robot-1": {
+			"type": "rgb",
+			"name": "Robot: primary",
+			"default": {
+				"r": 255,
+				"g": 255,
+				"b": 0
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-robot-2": {
+			"type": "rgb",
+			"name": "Robot: secondary",
+			"default": {
+				"r": 255,
+				"g": 0,
+				"b": 0
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-robot-g": {
+			"type": "rgb",
+			"name": "Robot: glow",
+			"default": {
+				"r": 255,
+				"g": 0,
+				"b": 0
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-spider-1": {
+			"type": "rgb",
+			"name": "Spider: primary",
+			"default": {
+				"r": 175,
+				"g": 0,
+				"b": 255
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-spider-2": {
+			"type": "rgb",
+			"name": "Spider: secondary",
+			"default": {
+				"r": 0,
+				"g": 255,
+				"b": 125
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-spider-g": {
+			"type": "rgb",
+			"name": "Spider: glow",
+			"default": {
+				"r": 0,
+				"g": 255,
+				"b": 125
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-swing-1": {
+			"type": "rgb",
+			"name": "Swing: primary",
+			"default": {
+				"r": 255,
+				"g": 75,
+				"b": 75
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-swing-2": {
+			"type": "rgb",
+			"name": "Swing: secondary",
+			"default": {
+				"r": 255,
+				"g": 200,
+				"b": 0
+			},
+			"enable-if": "pm-colors"
+		},
+		"pm-swing-g": {
+			"type": "rgb",
+			"name": "Swing: glow",
+			"default": {
+				"r": 255,
+				"g": 200,
+				"b": 0
+			},
+			"enable-if": "pm-colors"
+		},
+		"spoof": {
+			"type": "bool",
+			"name": "Level P1/P2 colour spoof",
+			"description": "Changes what the level thinks your P1/P2 colours are, so P1/P2-coloured blocks stay vibrant (handy with image icons).",
+			"default": false
+		},
+		"spoof-source": {
+			"type": "string",
+			"name": "Spoof colours from",
+			"default": "Custom",
+			"one-of": [
+				"Custom",
+				"Gamemode colours (portal sync)"
+			],
+			"description": "Portal sync: the level's P1/P2 colours change to the current gamemode's colours at every portal.",
+			"enable-if": "spoof"
+		},
+		"spoof-p1": {
+			"type": "rgb",
+			"name": "Spoof P1",
+			"default": {
+				"r": 0,
+				"g": 255,
+				"b": 255
+			},
+			"enable-if": "spoof"
+		},
+		"spoof-p2": {
+			"type": "rgb",
+			"name": "Spoof P2",
+			"default": {
+				"r": 255,
+				"g": 0,
+				"b": 255
+			},
+			"enable-if": "spoof"
+		},
+		"song-ids": {
+			"type": "string",
+			"name": "Batch song download (IDs)",
+			"description": "Type song IDs separated by spaces or commas; they download in the background as soon as you confirm.",
+			"default": ""
+		},
+		"songs-from-packs": {
+			"type": "bool",
+			"name": "Also download songs.json of texture packs",
+			"description": "Each enabled pack may hold a songs.json (a list of song IDs); downloaded at launch.",
+			"default": true
+		},
+		"random-page": {
+			"type": "bool",
+			"name": "Random page button (level search)",
+			"description": "Dice button on level searches: jumps to a random page, never repeating one this session.",
+			"default": true
+		},
+		"roulette": {
+			"type": "bool",
+			"name": "Level roulette button",
+			"description": "Opens a random level from a random page of the current search.",
+			"default": true
+		}
+	}
+}
